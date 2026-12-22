@@ -30,7 +30,7 @@ describe("fromGeodeticCoordinates()", () => {
       arbitraryGeodeticCoordinates(),
       fc.option(arbitrary3dRotationMatrix(), { nil: undefined }),
     ],
-    { interruptAfterTimeLimit: TEST_DURATION, numRuns: Infinity },
+    { numRuns: Infinity, plugins: [fc.interruptAfterTimeLimit(TEST_DURATION)] },
   )(
     "matches the reference implementation",
     async ([longitude, latitude], frame) => {
@@ -77,7 +77,7 @@ describe("toGeodeticCoordinates()", () => {
       arbitrary3dUnitVector(),
       fc.option(arbitrary3dRotationMatrix(), { nil: undefined }),
     ],
-    { interruptAfterTimeLimit: TEST_DURATION, numRuns: Infinity },
+    { numRuns: Infinity, plugins: [fc.interruptAfterTimeLimit(TEST_DURATION)] },
   )(
     "matches the reference implementation",
     async (vector, frame) => {

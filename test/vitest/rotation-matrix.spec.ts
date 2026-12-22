@@ -31,8 +31,8 @@ describe("fromRotationMatrix()", () => {
   });
 
   it.prop([arbitrary3dRotationMatrix()], {
-    interruptAfterTimeLimit: TEST_DURATION,
     numRuns: Infinity,
+    plugins: [fc.interruptAfterTimeLimit(TEST_DURATION)],
   })(
     "matches the reference implementation",
     async (rotation) => {
@@ -91,7 +91,7 @@ describe("toRotationMatrix()", () => {
           return true;
         }),
     ],
-    { interruptAfterTimeLimit: TEST_DURATION, numRuns: Infinity },
+    { numRuns: Infinity, plugins: [fc.interruptAfterTimeLimit(TEST_DURATION)] },
   )(
     "matches the reference implementation",
     async ([vector, rotation]) => {
@@ -177,7 +177,7 @@ describe("toRotationMatrixUsingWanderAzimuth()", () => {
           return true;
         }),
     ],
-    { interruptAfterTimeLimit: TEST_DURATION, numRuns: Infinity },
+    { numRuns: Infinity, plugins: [fc.interruptAfterTimeLimit(TEST_DURATION)] },
   )(
     "matches the reference implementation",
     async ([vector, wanderAzimuth, frame]) => {

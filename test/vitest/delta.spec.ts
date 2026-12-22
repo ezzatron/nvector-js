@@ -49,7 +49,7 @@ describe("delta()", () => {
       }),
       fc.option(arbitrary3dRotationMatrix(), { nil: undefined }),
     ],
-    { interruptAfterTimeLimit: TEST_DURATION, numRuns: Infinity },
+    { numRuns: Infinity, plugins: [fc.interruptAfterTimeLimit(TEST_DURATION)] },
   )(
     "matches the reference implementation",
     async (from, to, [fromDepth, toDepth, ellipsoid], frame) => {
@@ -142,7 +142,7 @@ describe("destination()", () => {
           },
         ),
     ],
-    { interruptAfterTimeLimit: TEST_DURATION, numRuns: Infinity },
+    { numRuns: Infinity, plugins: [fc.interruptAfterTimeLimit(TEST_DURATION)] },
   )(
     "matches the reference implementation",
     async ([from, delta, fromDepth, ellipsoid, frame]) => {

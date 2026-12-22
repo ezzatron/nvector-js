@@ -1,4 +1,4 @@
-import { it } from "@fast-check/vitest";
+import { fc, it } from "@fast-check/vitest";
 import {
   eulerXYZToRotationMatrix,
   eulerZYXToRotationMatrix,
@@ -25,8 +25,8 @@ describe("eulerXYZToRotationMatrix()", () => {
   });
 
   it.prop([arbitraryRadians(), arbitraryRadians(), arbitraryRadians()], {
-    interruptAfterTimeLimit: TEST_DURATION,
     numRuns: Infinity,
+    plugins: [fc.interruptAfterTimeLimit(TEST_DURATION)],
   })(
     "matches the reference implementation",
     async (x, y, z) => {
@@ -75,8 +75,8 @@ describe("eulerZYXToRotationMatrix()", () => {
   });
 
   it.prop([arbitraryRadians(), arbitraryRadians(), arbitraryRadians()], {
-    interruptAfterTimeLimit: TEST_DURATION,
     numRuns: Infinity,
+    plugins: [fc.interruptAfterTimeLimit(TEST_DURATION)],
   })(
     "matches the reference implementation",
     async (z, y, x) => {
@@ -125,8 +125,8 @@ describe("rotationMatrixToEulerXYZ()", () => {
   });
 
   it.prop([arbitrary3dRotationMatrix()], {
-    interruptAfterTimeLimit: TEST_DURATION,
     numRuns: Infinity,
+    plugins: [fc.interruptAfterTimeLimit(TEST_DURATION)],
   })(
     "matches the reference implementation",
     async (rotation) => {
@@ -179,8 +179,8 @@ describe("rotationMatrixToEulerZYX()", () => {
   });
 
   it.prop([arbitrary3dRotationMatrix()], {
-    interruptAfterTimeLimit: TEST_DURATION,
     numRuns: Infinity,
+    plugins: [fc.interruptAfterTimeLimit(TEST_DURATION)],
   })(
     "matches the reference implementation",
     async (rotation) => {

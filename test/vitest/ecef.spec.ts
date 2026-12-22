@@ -66,7 +66,7 @@ describe("fromECEF()", () => {
           return true;
         }),
     ],
-    { interruptAfterTimeLimit: TEST_DURATION, numRuns: Infinity },
+    { numRuns: Infinity, plugins: [fc.interruptAfterTimeLimit(TEST_DURATION)] },
   )(
     "matches the reference implementation",
     async ([from, ellipsoid, frame]) => {
@@ -121,7 +121,7 @@ describe("toECEF()", () => {
       }),
       fc.option(arbitrary3dRotationMatrix(), { nil: undefined }),
     ],
-    { interruptAfterTimeLimit: TEST_DURATION, numRuns: Infinity },
+    { numRuns: Infinity, plugins: [fc.interruptAfterTimeLimit(TEST_DURATION)] },
   )(
     "matches the reference implementation",
     async (vector, [depth, ellipsoid], frame) => {
